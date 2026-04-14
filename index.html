@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anthony Harris | AI Engineer Portfolio</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <style>
+    :root {
+      --bg: #445782;
+      --bg-soft: #162033;
+      --panel: #182235;
+      --panel-strong: #1d2940;
+      --text: #f8fafc;
+      --muted: #c5cfdf;
+      --accent: #94a3b8;
+      --accent-2: #e2e8f0;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 16px 36px rgba(0,0,0,0.18);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 2.6vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      max-width: 720px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 14px 0;
+      background: rgba(7, 11, 22, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+        .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: #f8fafc;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #25324a;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .hero-grid-refined {
+      max-width: 1080px;
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .hero-main-card {
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero-profile-wrap {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-image-block {
+      position: relative;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-content-block {
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-top: -6px;
+    }
+
+    .hero-tagline {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 650px;
+      margin-bottom: 6px;
+    }
+
+    .hero-personal-info {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .info-pill {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #202c43;
+      color: var(--muted);
+    }
+
+    .info-pill strong {
+      color: var(--text);
+    }
+
+    .hero-stats-only {
+      margin-top: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      line-height: 0.98;
+      margin-bottom: 0;
+    }
+
+     .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 680px;
+      margin-bottom: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: #334155;
+      color: var(--text);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      background: rgba(255,255,255,0.02);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-chip {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .profile-panel {
+      display: grid;
+      gap: 20px;
+      padding: 28px;
+    }
+
+    .profile-top {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(124,156,255,0.3), rgba(89,225,194,0.28));
+      border: 1px solid var(--border);
+    }
+
+    .profile-top h2 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-top p,
+    .mini-card p,
+    .stat-label {
+      color: var(--muted);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      text-align: center;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+    }
+
+    .stat-number {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    /* About */
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .about-card,
+    .contact-card,
+    .timeline-card,
+    .skill-card,
+    .project-card {
+      padding: 28px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .highlights {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .highlight {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .highlight-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .focus-item {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+    }
+
+    .focus-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* Skills */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: var(--text);
+      background: #25324a;
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .skills-grid,
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .skill-card h3,
+    .timeline-card h3,
+    .project-card h3,
+    .contact-card h3,
+    .about-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      margin-bottom: 10px;
+    }
+
+    .timeline-card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .timeline-points {
+      display: grid;
+      gap: 8px;
+    }
+
+    .timeline-points li {
+      color: var(--muted);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .timeline-points li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      position: absolute;
+      left: 0;
+      top: 10px;
+    }
+
+    /* Projects */
+    .project-card {
+      display: grid;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--text);
+      background: #334155;
+      font-weight: 700;
+    }
+
+    .project-card p {
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+
+    .contact-item {
+      display: flex;
+      justify-content: left;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+    }
+
+    .contact-item span {
+      color: var(--muted);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      padding: 14px 16px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 26px 0 50px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 4%;
+        left: 4%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+        border-radius: 18px;
+        background: #101828;
+        border: 1px solid var(--border);
+        display: none;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .skills-grid,
+      .projects-grid,
+      .mini-grid,
+      .stats,
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-profile-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo {
+        height: 340px;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-card,
+      .profile-panel,
+      .about-card,
+      .contact-card,
+      .timeline-card,
+      .skill-card,
+      .project-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="brand-logo">
+          <img src="images/Profile2.png" />
+        </span>
+        <span>Anthony Harris</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn">Menu</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid hero-grid-refined">
+        <div class="hero-card glass reveal hero-main-card">
+          <div class="hero-profile-wrap">
+            <div class="hero-image-block">
+              <img
+                src="images/profile.png"
+                alt="Thomas portrait"
+                class="hero-photo"
+              />
+            </div>
+
+            <div class="hero-content-block">
+              <h1>Anthony Harris</h1>
+              <h2 class="hero-role">AI Engineer | Machine Learning Specialist | AI Trainer</h2>
+              <p class="hero-tagline">
+                Building reliable AI systems, scalable machine learning workflows, and high-quality LLM experiences that create measurable impact.
+              </p>
+
+              <div class="hero-personal-info">
+                <div class="info-pill"><strong>Email:</strong> <span>Harris7anthony @gmail.com</span></div>
+                <div class="info-pill"><strong>LinkedIn:</strong> <span>linkedin.com/in/anthonyharris</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats hero-stats-only">
+            <div class="stat-card">
+              <div class="stat-number" data-target="5">0</div>
+              <div class="stat-label">Years of Experience</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-target="50">0</div>
+              <div class="stat-label">K+ Users Supported</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-target="40">0</div>
+              <div class="stat-label">Process Time Reduced %</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title reveal">About Me</h2>
+        <p class="section-subtitle reveal">
+          A professional portfolio site that presents AI engineering expertise, machine learning impact, and hands-on model evaluation experience in a modern and recruiter-friendly format.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-card glass reveal">
+            <h3>Professional Summary</h3>
+            <p class="lead">
+              I specialize in designing, deploying, and optimizing AI-driven systems across machine learning, NLP, computer vision, and large language model workflows. My experience spans production engineering, inference infrastructure, data pipelines, prompt design, logical reasoning assessment, and high-quality AI evaluation.
+            </p>
+
+            <div class="highlights">
+              <div class="highlight">
+                <span class="highlight-dot"></span>
+                <div>Built and optimized LLM applications and AI assistants for large-scale usage.</div>
+              </div>
+              <div class="highlight">
+                <span class="highlight-dot"></span>
+                <div>Developed real-time inference systems and scalable ML pipelines using cloud-native tooling.</div>
+              </div>
+              <div class="highlight">
+                <span class="highlight-dot"></span>
+                <div>Improved model quality through structured annotation, ranking, reasoning analysis, and prompt evaluation.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card glass reveal">
+            <h3>Core Focus Areas</h3>
+            <div class="focus-grid">
+              <div class="focus-item">
+                <strong>Machine Learning Systems</strong>
+                <p>Scalable model pipelines, forecasting, automation, and deployment workflows.</p>
+              </div>
+              <div class="focus-item">
+                <strong>LLM Applications</strong>
+                <p>Reasoning evaluation, prompt engineering, workflow optimization, and assistant design.</p>
+              </div>
+              <div class="focus-item">
+                <strong>Computer Vision</strong>
+                <p>Annotation, image evaluation, quality inspection systems, and model grounding tasks.</p>
+              </div>
+              <div class="focus-item">
+                <strong>MLOps & Infrastructure</strong>
+                <p>AWS, Docker, Kubernetes, ETL pipelines, monitoring, and real-time inference systems.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section-title reveal">Skills & Expertise</h2>
+        <p class="section-subtitle reveal">
+          Use the filters to explore technical strengths across AI engineering, model evaluation, infrastructure, and production systems.
+        </p>
+
+        <div class="toolbar reveal">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ai">AI Engineering</button>
+          <button class="filter-btn" data-filter="llm">LLM & Evaluation</button>
+          <button class="filter-btn" data-filter="infra">Infrastructure</button>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card glass reveal" data-category="ai">
+            <h3>Machine Learning</h3>
+            <p class="lead">Model development, predictive analytics, performance optimization, and production-ready AI solutions.</p>
+            <div class="tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Deep Learning</span>
+              <span class="tag">Forecasting</span>
+              <span class="tag">Model Optimization</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass reveal" data-category="llm">
+            <h3>LLMs & Prompt Engineering</h3>
+            <p class="lead">Prompt design, reasoning analysis, preference ranking, side-by-side evaluation, and workflow tuning.</p>
+            <div class="tags">
+              <span class="tag">Prompt Engineering</span>
+              <span class="tag">Preference Ranking</span>
+              <span class="tag">Logical Reasoning</span>
+              <span class="tag">AI Evaluation</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass reveal" data-category="ai">
+            <h3>Computer Vision</h3>
+            <p class="lead">Video annotation, image description, model grounding tasks, and automated inspection systems.</p>
+            <div class="tags">
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Annotation</span>
+              <span class="tag">Image Rating</span>
+              <span class="tag">Grounding</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass reveal" data-category="infra">
+            <h3>Cloud & Deployment</h3>
+            <p class="lead">Building and deploying scalable inference services with modern infrastructure and containerization tools.</p>
+            <div class="tags">
+              <span class="tag">AWS</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">Real-Time Inference</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass reveal" data-category="infra">
+            <h3>Data & Pipelines</h3>
+            <p class="lead">ETL development, large-scale record processing, monitoring, and deployment lifecycle improvements.</p>
+            <div class="tags">
+              <span class="tag">ETL Pipelines</span>
+              <span class="tag">MLOps</span>
+              <span class="tag">Monitoring</span>
+              <span class="tag">Data Workflows</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass reveal" data-category="llm">
+            <h3>AI Training & Quality</h3>
+            <p class="lead">High-accuracy task execution under strict guidelines with strong quality standards and review discipline.</p>
+            <div class="tags">
+              <span class="tag">Generalist AI Tasks</span>
+              <span class="tag">Quality Standards</span>
+              <span class="tag">Response Review</span>
+              <span class="tag">Model Weakness Analysis</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <h2 class="section-title reveal">Professional Experience</h2>
+        <p class="section-subtitle reveal">
+          A snapshot of impact across engineering, training, deployment, annotation, and AI product performance.
+        </p>
+
+        <div class="timeline">
+          <article class="timeline-card glass reveal">
+            <div class="timeline-meta">May 2023 – Present • Intelligent Systems Corp</div>
+            <h3>Senior AI Engineer</h3>
+            <p>Leading the development of large language model applications and AI assistants for high-scale usage.</p>
+            <ul class="timeline-points">
+              <li>Led development of AI assistants used by more than 50k users.</li>
+              <li>Deployed scalable ML pipelines that reduced processing time by 40%.</li>
+              <li>Architected real-time inference systems on AWS using Docker and Kubernetes.</li>
+              <li>Mentored junior engineers and coordinated cross-team AI initiatives.</li>
+              <li>Optimized LLM workflows for stronger reasoning accuracy and system performance.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card glass reveal">
+            <div class="timeline-meta">January 2023 – November 2025 • Scale AI</div>
+            <h3>AI Trainer</h3>
+            <p>Delivered high-quality evaluation and annotation work to improve AI performance across diverse tasks.</p>
+            <ul class="timeline-points">
+              <li>Performed detailed video annotations for computer vision training.</li>
+              <li>Executed structured image description and rating tasks for model grounding and accuracy.</li>
+              <li>Designed prompts to challenge model reasoning and expose weaknesses.</li>
+              <li>Applied logical reasoning to assess AI-generated outputs.</li>
+              <li>Completed side-by-side comparisons and preference ranking evaluations.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card glass reveal">
+            <div class="timeline-meta">March 2021 – January 2023 • DataVision Labs</div>
+            <h3>Machine Learning Engineer</h3>
+            <p>Built practical machine learning systems with measurable operational improvements.</p>
+            <ul class="timeline-points">
+              <li>Built predictive models that improved forecasting accuracy by 35%.</li>
+              <li>Designed computer vision systems for automated quality inspection.</li>
+              <li>Developed ETL pipelines handling millions of records daily.</li>
+              <li>Implemented MLOps practices for continuous monitoring and deployment.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card glass reveal">
+            <div class="timeline-meta">February 2020 – February 2021 • Technova Solutions</div>
+            <h3>AI Developer</h3>
+            <p>Focused on business-aligned AI solutions, workflow automation, and NLP-driven applications.</p>
+            <ul class="timeline-points">
+              <li>Developed NLP chatbots and recommendation engines.</li>
+              <li>Automated internal workflows, saving 20+ labor hours weekly.</li>
+              <li>Translated business requirements into deployable AI solutions.</li>
+              <li>Maintained databases and optimized ML system performance.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title reveal">Selected Portfolio Highlights</h2>
+        <p class="section-subtitle reveal">
+          Since the uploaded profile focuses on experience rather than named projects, these cards professionally present the kinds of high-value work demonstrated in the profile.
+        </p>
+
+        <div class="projects-grid">
+          <article class="project-card glass reveal">
+            <img
+              src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80"
+              alt="AI assistant dashboard project"
+              class="project-image"
+            />
+            <span class="project-badge">LLM Systems</span>
+            <h3>AI Assistant Platform</h3>
+            <p>Designed and optimized large language model applications supporting high-volume user interactions, with emphasis on reasoning quality, scalability, and performance.</p>
+            <div class="tags">
+              <span class="tag">LLM Applications</span>
+              <span class="tag">Reasoning Quality</span>
+              <span class="tag">Scalability</span>
+            </div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+              alt="Machine learning analytics pipeline"
+              class="project-image"
+            />
+            <span class="project-badge">Production ML</span>
+            <h3>Scalable ML Pipeline Optimization</h3>
+            <p>Built and improved machine learning pipelines that significantly reduced processing time while supporting more efficient model delivery and operational throughput.</p>
+            <div class="tags">
+              <span class="tag">ML Pipelines</span>
+              <span class="tag">Optimization</span>
+              <span class="tag">Automation</span>
+            </div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <img
+              src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80"
+              alt="Computer vision inspection system"
+              class="project-image"
+            />
+            <span class="project-badge">Computer Vision</span>
+            <h3>Automated Quality Inspection</h3>
+            <p>Developed computer vision systems for automated inspection workflows, combining annotation rigor, model support, and practical AI application design.</p>
+            <div class="tags">
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Quality Inspection</span>
+              <span class="tag">Annotation</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <h2 class="section-title reveal">Education</h2>
+        <p class="section-subtitle reveal">
+          Academic background supporting a strong foundation in computer science and intelligent systems.
+        </p>
+
+        <div class="timeline">
+          <article class="timeline-card glass reveal">
+            <div class="timeline-meta">September 2016 - September 2020</div>
+            <h3>Stanford University</h3>
+            <p>Bachelor of Science in Computer Science</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Contact</h2>
+        <p class="section-subtitle reveal">
+          This section is ready for real portfolio deployment. Update the links and connect the form to EmailJS, Formspree, Netlify Forms, or your preferred backend if you want live submissions.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card glass reveal">
+            <h3>Get in Touch</h3>
+            <p class="lead">Available for AI engineering, machine learning, LLM, and applied AI opportunities.</p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Email</strong>
+                <span>Harris7anthony @gmail.com</span>
+              </div>
+              <div class="contact-item">
+                <strong>LinkedIn</strong>
+                <span>www.linkedin.com/in/thomas345-sys</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Milstead Justin. Built as a modern AI engineering portfolio.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+    const counters = document.querySelectorAll('.stat-number');
+    const reveals = document.querySelectorAll('.reveal');
+    const form = document.getElementById('contactForm');
+    const formNote = document.getElementById('formNote');
+    const sections = document.querySelectorAll('main section[id]');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navAnchors.forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+
+        skillCards.forEach(card => {
+          const category = card.dataset.category;
+          const show = filter === 'all' || filter === category;
+          card.style.display = show ? 'block' : 'none';
+        });
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(item => revealObserver.observe(item));
+
+    const animateCounter = (el) => {
+      if (el.dataset.animated === 'true') return;
+      el.dataset.animated = 'true';
+
+      const target = Number(el.dataset.target);
+      const duration = 1400;
+      const startTime = performance.now();
+
+      const step = (currentTime) => {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.floor(eased * target);
+        el.textContent = value;
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target;
+        }
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+
+    counters.forEach(counter => {
+      counterObserver.observe(counter);
+      const rect = counter.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (inView) {
+        animateCounter(counter);
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.reset();
+      formNote.textContent = 'Message captured successfully in this demo. Connect the form to a backend service to enable real submissions.';
+    });
+
+    const setActiveLink = () => {
+      let currentId = '';
+      sections.forEach(section => {
+        const top = window.scrollY;
+        const offset = section.offsetTop - 140;
+        const height = section.offsetHeight;
+        if (top >= offset && top < offset + height) {
+          currentId = section.id;
+        }
+      });
+
+      navAnchors.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    };
+
+    window.addEventListener('scroll', setActiveLink);
+    setActiveLink();
+  </script>
+</body>
+</html>
